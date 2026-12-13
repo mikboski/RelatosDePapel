@@ -15,8 +15,8 @@ export const mockCompanies = [
     },
     recentOrders: [
       {
-        id: "ORD-2025-001",
-        date: "2025-01-15",
+        id: "ORD-2026-001",
+        date: "2026-01-15",
         status: "entregado",
         total: 2456.80,
         items: [
@@ -25,8 +25,8 @@ export const mockCompanies = [
         ]
       },
       {
-        id: "ORD-2025-002",
-        date: "2025-01-10",
+        id: "ORD-2026-002",
+        date: "2026-01-10",
         status: "en_proceso",
         total: 1847.92,
         items: [
@@ -63,8 +63,8 @@ export const mockCompanies = [
     },
     recentOrders: [
       {
-        id: "ORD-2025-003",
-        date: "2025-01-12",
+        id: "ORD-2026-003",
+        date: "2026-01-12",
         status: "pendiente",
         total: 4250.45,
         items: [
@@ -88,7 +88,7 @@ export const mockCompanies = [
   {
     id: 3,
     username: "innovacorp",
-    password: "admin2025",
+    password: "admin2026",
     company: {
       name: "InnovaCorp Sistemas",
       email: "admin@innovacorp.com",
@@ -101,8 +101,8 @@ export const mockCompanies = [
     },
     recentOrders: [
       {
-        id: "ORD-2025-004",
-        date: "2025-01-08",
+        id: "ORD-2026-004",
+        date: "2026-01-08",
         status: "entregado",
         total: 1649.93,
         items: [

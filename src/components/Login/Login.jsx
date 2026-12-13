@@ -71,7 +71,7 @@ export default function Login() {
       <div className="login-container">
         <div className="login-header">
           <h1>Iniciar Sesión</h1>
-          <p>Accede a tu cuenta empresarial de UNIR Supplies</p>
+          <p>Accede a tu cuenta empresarial de Relatos de Papel 17</p>
         </div>
 
         <form className="login-form" onSubmit={handleSubmit}>
@@ -128,7 +128,7 @@ export default function Login() {
               <strong>Digital Office:</strong> digitaloffice / password123
             </div>
             <div className="demo-item">
-              <strong>InnovaCorp:</strong> innovacorp / admin2025
+              <strong>InnovaCorp:</strong> innovacorp / admin2026
             </div>
           </div>
         </div>

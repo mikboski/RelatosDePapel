@@ -4,7 +4,7 @@ import "./Stores.css";
 const mockStores = [
   {
     id: 1,
-    name: "UNIR Supplies Centro",
+    name: "Relatos de Papel 17 Centro",
     address: "Calle Gran Vía, 45, 26005 Logroño",
     phone: "+34 941 234 567",
     schedule: "L-V: 9:00-20:00, S: 10:00-14:00",
@@ -12,7 +12,7 @@ const mockStores = [
   },
   {
     id: 2,
-    name: "UNIR Supplies Norte",
+    name: "Relatos de Papel 17 Norte",
     address: "Avenida de la Paz, 128, 26004 Logroño",
     phone: "+34 941 345 678",
     schedule: "L-V: 8:30-19:30, S: 9:00-13:00",
@@ -20,7 +20,7 @@ const mockStores = [
   },
   {
     id: 3,
-    name: "UNIR Supplies Sur",
+    name: "Relatos de Papel 17 Sur",
     address: "Calle Portales, 67, 26001 Logroño",
     phone: "+34 941 456 789",
     schedule: "L-V: 9:30-20:30, S: 10:00-15:00",
@@ -28,7 +28,7 @@ const mockStores = [
   },
   {
     id: 4,
-    name: "UNIR Supplies Oeste",
+    name: "Relatos de Papel 17 Oeste",
     address: "Calle Marqués de Murrieta, 89, 26005 Logroño",
     phone: "+34 941 567 890",
     schedule: "L-V: 9:00-19:00, S: 10:00-14:00",

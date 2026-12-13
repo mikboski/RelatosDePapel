@@ -19,7 +19,7 @@ export default function Menu() {
           <span className="switch-label">Modo oscuro</span>
         </li>
         <li><Link to="/">Inicio</Link></li>
-        <li><Link to="/products">Suministros</Link></li>
+        <li><Link to="/products">Libros</Link></li>
         <li><Link to="/stores">Tiendas</Link></li>
         <li><Link to="/contact">Contacto</Link></li>
         {user ? (

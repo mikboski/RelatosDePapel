@@ -6,7 +6,7 @@ export default function Footer() {
   const { darkMode } = useContext(GlobalContext);
   return (
     <footer className={`footer${darkMode ? " dark" : ""}`}>
-      <p>© 2025 UNIR Supplies. Todos los derechos reservados.</p>
+      <p>© 2026 Relatos de Papel 17. Todos los derechos reservados.</p>
     </footer>
   );
 }

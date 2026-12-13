@@ -4,7 +4,7 @@ import "./Home.css";
 export default function Home() {
   return (
     <div className="home">
-      <h1>UNIR Supplies</h1>
+      <h1>Relatos de Papel 17</h1>
       <p>Bienvenido a la plataforma de suministros para tiendas UNIR.</p>
       <p>Explora nuestros productos y encuentra las mejores soluciones para tu negocio.</p>
 
