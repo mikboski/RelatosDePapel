@@ -56,6 +56,11 @@ export default function Products() {
                                     <h3 className="product-name">{product.name}</h3>
                                     <span className="product-type">{product.type}</span>
                                 </div>
+                                <img
+                                    src={product.images?.[0] || "/unir.png"}
+                                    alt={product.name}
+                                    className="product-image"
+                                />
                                 <p className="product-description">{product.description}</p>
                                 <div className="product-footer">
                                     <span className="product-price">€{product.price}</span>
