@@ -16,10 +16,10 @@ export const mockProductDetails = {
       { "specKey": "Garantía", "specValue": "2 años" }
     ],
     images: [
-      "/images/portada.jpg",
-      "/images/pag1.jpg",
-      "/images/pag2.jpg",
-      "/images/contraportada.jpg"
+      "/portada.jpg",
+      "/pag1.jpg",
+      "/pag2.jpg",
+      "/contraportada.jpg"
     ]
   },
   2: {
