@@ -37,7 +37,7 @@ export function useProduct(productId) {
           const productData = mockProductDetails[productId];
           if (productData) {
             setProduct(productData);
-            setError("Datos cargados desde caché local");
+            {/*setError("Datos cargados desde caché local");*/}
           } else {
             setError("Producto no encontrado");
           }

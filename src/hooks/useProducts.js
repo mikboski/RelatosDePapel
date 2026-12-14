@@ -28,7 +28,7 @@ export function useProducts() {
         // Cargar datos de respaldo con un pequeño delay para simular carga
         setTimeout(() => {
           setProducts(mockProducts);
-          setError("Datos cargados desde caché local");
+          {/*setError("Datos cargados desde caché local");*/}
           setLoading(false);
         }, 1000);
       }

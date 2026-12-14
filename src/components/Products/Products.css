@@ -287,3 +287,124 @@
 .main-content.dark .products .newsletter-error {
   color: #F2B8AC;
 }
+
+/* CONTENEDOR DE PAGINACIÓN */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+/* BOTONES */
+.pagination-btn {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  background-color: white;
+  color: #333;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+/* HOVER */
+.pagination-btn:hover:not(:disabled) {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* PÁGINA ACTIVA */
+.pagination-btn.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+  font-weight: bold;
+}
+
+/* BOTONES DESHABILITADOS */
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* INFORMACIÓN */
+.pagination-info {
+  text-align: center;
+  margin-top: 10px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* CONTENEDOR DE BÚSQUEDA */
+
+.products-search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 25px auto 30px;
+  max-width: 650px;
+  width: 100%;
+}
+
+/* INPUT DE BÚSQUEDA */
+
+.products-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.products-search-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* BOTÓN LIMPIAR */
+
+.clear-search-btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #6c757d;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.clear-search-btn:hover {
+  background-color: #495057;
+}
+
+/* MENSAJE SIN RESULTADOS */
+
+.no-products-message {
+  text-align: center;
+  padding: 35px 15px;
+  color: #777;
+  font-size: 16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .products-search {
+    flex-direction: column;
+  }
+
+  .products-search-input,
+  .clear-search-btn {
+    width: 100%;
+  }
+}
