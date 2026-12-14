@@ -2,7 +2,6 @@
 .home {
   max-width: 1100px;
   margin: 0 auto;
-  padding-bottom: 72px; /* el pie de página está fijo abajo y tapaba lo último */
 }
 
 /* ----- Hero (la parte de arriba) ----- */
@@ -10,6 +9,7 @@
   position: relative;
   overflow: hidden;
   padding: 88px 24px 80px;
+  border: 1px solid var(--borde); /* borde suave para que se vea sobre el fondo crema */
   border-radius: 24px;
   background: linear-gradient(var(--fondo), var(--verde-claro));
 }
@@ -54,12 +54,6 @@
   width: 64px;
   height: 1px;
   background: var(--verde-salvia);
-}
-
-/* Adorno de dos hojas entre las rayitas (se usa en el Paso 2) */
-.hero-hojas {
-  width: 28px;
-  height: 16px;
 }
 
 .hero-texto {
@@ -151,6 +145,7 @@
 
 /* ===== Modo oscuro (la landing está dentro de MainContent, así que esto sí funciona) ===== */
 .main-content.dark .hero {
+  border-color: #34483B;
   background: linear-gradient(#1F2A24, #24332B);
 }
 

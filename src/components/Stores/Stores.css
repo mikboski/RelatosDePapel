@@ -1,131 +1,140 @@
-/* Estilos para la página de tiendas */
+/* ===== Página de tiendas (estilo Relatos de Papel) ===== */
 .stores {
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
 }
 
-.stores-section h2 {
-  color: #389cd1;
-  border-bottom: 2px solid #389cd1;
-  padding-bottom: 8px;
-  margin-bottom: 24px;
+.stores .stores-section h2 {
+  margin: 0 0 24px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--borde);
+  font-family: var(--fuente-titulos);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--verde-bosque);
 }
 
-.stores-intro {
+.stores .stores-intro {
+  max-width: 720px;
+  margin: 0 0 30px;
   font-size: 1.1rem;
-  color: #666;
-  margin-bottom: 30px;
   line-height: 1.6;
+  color: var(--texto-suave);
 }
 
-.loading-message {
-  text-align: center;
-  font-style: italic;
-  color: #666;
-  padding: 20px;
-}
-
-/* Grid de tiendas */
-.stores-grid {
+/* ===== Rejilla de tiendas ===== */
+.stores .stores-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
   margin-top: 20px;
 }
 
-/* Tarjetas de tiendas */
-.store-card {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 25px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+.stores .store-card {
+  padding: 26px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  box-shadow: 0 2px 6px rgba(47, 74, 53, 0.06);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.store-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+/* Al pasar el ratón, la tarjeta sube un poco y hace sombra */
+.stores .store-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra);
 }
 
-.store-header {
-  margin-bottom: 20px;
+.stores .store-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--borde);
 }
 
-.store-name {
+.stores .store-name {
   margin: 0;
+  font-family: var(--fuente-titulos);
   font-size: 1.4rem;
   font-weight: 600;
-  color: #232946;
+  color: var(--verde-bosque);
 }
 
-.store-info {
+.stores .store-info {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 14px;
 }
 
-.store-detail {
+.stores .store-detail {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
-.store-detail strong {
-  color: #389cd1;
-  font-size: 0.9rem;
+.stores .store-detail strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #4E6B4A;
 }
 
-.store-detail span {
-  color: #666;
+.stores .store-detail span {
   font-size: 0.95rem;
+  color: var(--texto);
 }
 
-.services-list {
+.stores .services-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
-.service-tag {
-  background: #e3f2fd;
-  color: #1976d2;
-  padding: 4px 8px;
-  border-radius: 12px;
+/* Cada servicio es una pequeña etiqueta verde */
+.stores .service-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--verde-claro);
+  color: var(--verde-bosque);
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 700;
 }
 
-/* Modo oscuro */
-.main-content.dark .stores-intro {
-  color: #ccc;
+/* ===== Modo oscuro ===== */
+.main-content.dark .stores .stores-section h2,
+.main-content.dark .stores .store-name {
+  color: #CFE0C9;
 }
 
-.main-content.dark .loading-message {
-  color: #aaa;
+.main-content.dark .stores .stores-section h2,
+.main-content.dark .stores .store-header {
+  border-bottom-color: #3F5547;
 }
 
-.main-content.dark .store-card {
-  background: #2d2d2d;
-  border-color: #444;
-  color: #fff;
+.main-content.dark .stores .stores-intro {
+  color: #B9C7B5;
 }
 
-.main-content.dark .store-card:hover {
-  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+.main-content.dark .stores .store-card {
+  background: #24332B;
+  border-color: #34483B;
 }
 
-.main-content.dark .store-name {
-  color: #fff;
+.main-content.dark .stores .store-card:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
-.main-content.dark .store-detail span {
-  color: #ccc;
+.main-content.dark .stores .store-detail strong {
+  color: #A9C7A2;
 }
 
-.main-content.dark .service-tag {
-  background: #263238;
-  color: #81c784;
+.main-content.dark .stores .store-detail span {
+  color: #DDE6DA;
+}
+
+.main-content.dark .stores .service-tag {
+  background: #1C2822;
+  color: #CFE0C9;
 }

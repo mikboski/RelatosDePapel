@@ -27,9 +27,16 @@
 }
 
 body {
+  margin: 0; /* sin el margen por defecto del navegador: el menú y el contenido encajan sin rayas */
   background: var(--fondo);
   color: var(--texto);
   font-family: var(--fuente-texto);
+}
+/* Contorno visible al moverse con el teclado (tecla Tab) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--verde-salvia);
+  outline-offset: 2px;
 }
 
 /* ===== Botones reutilizables ===== */

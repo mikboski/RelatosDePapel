@@ -1,127 +1,166 @@
-/* Estilos para la página de contacto */
+/* ===== Página de contacto (estilo Relatos de Papel) ===== */
+/* Todo va dentro de .contact para no chocar con el formulario del login,
+   que usa las mismas clases (form-group, error-message) */
 .contact {
   max-width: 800px;
   margin: 0 auto;
   padding: 20px;
 }
 
-.contact-section h2 {
-  color: #389cd1;
-  border-bottom: 2px solid #389cd1;
-  padding-bottom: 8px;
-  margin-bottom: 24px;
+.contact .contact-section h2 {
+  margin: 0 0 24px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--borde);
+  font-family: var(--fuente-titulos);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--verde-bosque);
 }
 
-.contact-intro {
+.contact .contact-intro {
+  margin: 0 0 30px;
   font-size: 1.1rem;
-  color: #666;
-  margin-bottom: 30px;
   line-height: 1.6;
+  color: var(--texto-suave);
 }
 
-/* Formulario de contacto */
-.contact-form {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 30px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+/* ===== Formulario (tarjeta blanca, como el login) ===== */
+.contact .contact-form {
+  padding: 32px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
 }
 
-.form-group {
-  margin-bottom: 20px;
+.contact .form-group {
+  margin-bottom: 18px;
 }
 
-.form-group label {
+.contact .form-group label {
   display: block;
-  margin-bottom: 8px;
-  color: #333;
-  font-weight: 500;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 1rem;
-  transition: border-color 0.2s;
-  box-sizing: border-box;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: #389cd1;
-  box-shadow: 0 0 0 2px rgba(56, 156, 209, 0.2);
-}
-
-.form-group input.error,
-.form-group textarea.error {
-  border-color: #d32f2f;
-}
-
-.form-group textarea {
-  resize: vertical;
-  min-height: 120px;
-}
-
-.error-message {
-  display: block;
-  color: #d32f2f;
+  margin-bottom: 6px;
   font-size: 0.9rem;
-  margin-top: 5px;
+  font-weight: 700;
+  color: var(--verde-bosque);
 }
 
-.submit-button {
-  background: #389cd1;
-  color: #fff;
-  border: none;
-  padding: 12px 30px;
-  border-radius: 4px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.2s;
+.contact .form-group input,
+.contact .form-group textarea {
+  box-sizing: border-box;
   width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #CBD9C6;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--texto);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.submit-button:hover:not(:disabled) {
-  background: #2a7ba8;
+.contact .form-group input {
+  min-height: 48px;
 }
 
-.submit-button:disabled {
-  background: #ccc;
+.contact .form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.contact .form-group input::placeholder,
+.contact .form-group textarea::placeholder {
+  color: #7D8C80;
+}
+
+/* Al hacer clic en el campo: borde verde + halo suave */
+.contact .form-group input:focus,
+.contact .form-group textarea:focus {
+  outline: none;
+  border-color: var(--verde-hoja);
+  box-shadow: 0 0 0 4px rgba(94, 127, 90, 0.18);
+}
+
+/* Campo con error al enviar: borde rojo */
+.contact .form-group input.error,
+.contact .form-group textarea.error {
+  border-color: var(--error-texto);
+}
+
+.contact .error-message {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.85rem;
+  color: var(--error-texto);
+}
+
+/* ===== Botón de enviar ===== */
+.contact .submit-button {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 30px;
+  border: none;
+  border-radius: 999px;
+  background: var(--verde-bosque);
+  color: var(--blanco);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.contact .submit-button:hover:not(:disabled) {
+  background: var(--verde-oscuro);
+  transform: translateY(-1px);
+}
+
+.contact .submit-button:disabled {
+  background: var(--verde-salvia);
   cursor: not-allowed;
+  transform: none;
 }
 
-/* Modo oscuro */
-.main-content.dark .contact-intro {
-  color: #ccc;
+/* ===== Modo oscuro ===== */
+.main-content.dark .contact .contact-section h2,
+.main-content.dark .contact .form-group label {
+  color: #CFE0C9;
 }
 
-.main-content.dark .contact-form {
-  background: #2d2d2d;
-  border-color: #444;
+.main-content.dark .contact .contact-section h2 {
+  border-bottom-color: #34483B;
 }
 
-.main-content.dark .form-group label {
-  color: #fff;
+.main-content.dark .contact .contact-intro {
+  color: #B9C7B5;
 }
 
-.main-content.dark .form-group input,
-.main-content.dark .form-group textarea {
-  background: #3a3a3a;
-  border-color: #555;
-  color: #fff;
+.main-content.dark .contact .contact-form {
+  background: #24332B;
+  border-color: #34483B;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
-.main-content.dark .form-group input:focus,
-.main-content.dark .form-group textarea:focus {
-  border-color: #389cd1;
+.main-content.dark .contact .form-group input,
+.main-content.dark .contact .form-group textarea {
+  background: #1C2822;
+  border-color: #3F5547;
+  color: #EEF3EC;
 }
 
-.main-content.dark .form-group input::placeholder,
-.main-content.dark .form-group textarea::placeholder {
-  color: #aaa;
+.main-content.dark .contact .form-group input::placeholder,
+.main-content.dark .contact .form-group textarea::placeholder {
+  color: #8E9E90;
+}
+
+.main-content.dark .contact .error-message {
+  color: #F2B8AC;
+}
+
+.main-content.dark .contact .submit-button:not(:disabled) {
+  background: #5E7F5A;
+}
+
+.main-content.dark .contact .submit-button:hover:not(:disabled) {
+  background: #4C6A48;
 }

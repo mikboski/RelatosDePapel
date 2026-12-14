@@ -1,290 +1,339 @@
-/* Estilos para la página de detalle de producto */
+/* ===== Detalle de un libro ===== */
+/* Todo va dentro de .product-detail para no chocar con las clases del catálogo,
+   que usa nombres parecidos (product-price, product-stock...) */
 .product-detail {
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
 }
 
-.loading-container,
-.error-container {
+.product-detail .loading-container,
+.product-detail .error-container {
   text-align: center;
   padding: 60px 20px;
 }
 
-.loading-message {
-  font-style: italic;
-  color: #666;
+.product-detail .loading-message {
   font-size: 1.1rem;
 }
 
-.error-container h2 {
-  color: #d32f2f;
+.product-detail .error-container h2 {
   margin-bottom: 15px;
+  font-family: var(--fuente-titulos);
+  color: var(--error-texto);
 }
 
-.breadcrumb {
+/* ===== Enlace "Volver a productos" ===== */
+.product-detail .breadcrumb {
   margin-bottom: 30px;
 }
 
-.back-link {
-  color: #389cd1;
-  text-decoration: none;
-  font-weight: 500;
+.product-detail .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  transition: color 0.2s;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--borde);
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--verde-bosque);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
-.back-link:hover {
-  color: #2a7ba8;
+.product-detail .back-link:hover {
+  background: var(--verde-claro);
+  border-color: var(--verde-salvia);
 }
 
-.fetch-error {
-  background: #e3f2fd;
-  color: #1976d2;
-  padding: 12px;
-  border-radius: 4px;
-  margin-bottom: 20px;
-  border-left: 4px solid #1976d2;
-}
-
-.product-detail-content {
+/* Dos columnas: imágenes a la izquierda, información a la derecha */
+.product-detail .product-detail-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 48px;
   align-items: start;
 }
 
-/* Sección de imágenes */
-.product-images {
+/* ===== Imágenes ===== */
+.product-detail .product-images {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 14px;
 }
 
-.main-image {
+.product-detail .main-image {
   width: 100%;
-  aspect-ratio: 4/3;
-  border-radius: 8px;
+  aspect-ratio: 3 / 4; /* forma de portada de libro */
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  background: var(--verde-claro);
+  box-shadow: var(--sombra);
 }
 
-.main-image img {
+.product-detail .main-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* se ve la imagen entera, sin recortarla */
 }
 
-.thumbnail-images {
+.product-detail .thumbnail-images {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
+  gap: 10px;
 }
 
-.thumbnail {
-  width: 80px;
-  height: 60px;
-  border-radius: 4px;
-  cursor: pointer;
+.product-detail .thumbnail {
+  width: 72px;
+  height: 96px;
   object-fit: cover;
-  border: 2px solid transparent;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  background: var(--verde-claro);
+  cursor: pointer;
   transition: border-color 0.2s;
 }
 
-.thumbnail:hover {
-  border-color: #389cd1;
+.product-detail .thumbnail:hover {
+  border-color: var(--verde-hoja);
 }
 
-/* Sección de información */
-.product-info {
+/* ===== Información ===== */
+.product-detail .product-info {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.product-header {
+.product-detail .product-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 15px;
 }
 
-.product-title {
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: #232946;
-  margin: 0;
+.product-detail .product-title {
   flex: 1;
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--verde-bosque);
 }
 
-.product-category {
-  background: #389cd1;
-  color: #fff;
-  padding: 6px 12px;
-  border-radius: 20px;
+/* Etiqueta "Físico" / "Digital" */
+.product-detail .product-category {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--verde-claro);
+  color: var(--verde-bosque);
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 700;
   white-space: nowrap;
 }
 
-.product-description {
-  font-size: 1.1rem;
-  color: #666;
-  line-height: 1.5;
+.product-detail .product-description {
   margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--texto);
 }
 
-.product-full-description {
-  color: #555;
-  line-height: 1.6;
+.product-detail .product-full-description {
   margin: 0;
+  line-height: 1.7;
+  color: var(--texto-suave);
 }
 
-.product-pricing {
+.product-detail .product-pricing {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 20px 0;
-  border-top: 1px solid #e0e0e0;
-  border-bottom: 1px solid #e0e0e0;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
 }
 
-.product-price {
+.product-detail .product-price {
   font-size: 2rem;
   font-weight: 700;
-  color: #389cd1;
+  color: var(--verde-bosque);
 }
 
-.product-stock {
-  color: #2e7d32;
-  font-weight: 500;
+.product-detail .product-stock {
+  font-weight: 700;
+  color: #4E6B4A;
 }
 
-.out-of-stock {
-  color: #d32f2f;
-  font-weight: 600;
+.product-detail .out-of-stock {
+  font-weight: 700;
+  color: var(--error-texto);
 }
 
-.product-actions {
+/* ===== Botón "Añadir al carrito" ===== */
+.product-detail .product-actions {
   margin: 10px 0;
 }
 
-.add-to-cart-btn {
-  background: #389cd1;
-  color: #fff;
-  border: none;
-  padding: 15px 30px;
-  border-radius: 6px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s;
+.product-detail .add-to-cart-btn {
   width: 100%;
+  min-height: 52px;
+  padding: 0 30px;
+  border: none;
+  border-radius: 999px;
+  background: var(--verde-bosque);
+  color: var(--blanco);
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
 }
 
-.add-to-cart-btn:hover:not(:disabled) {
-  background: #2a7ba8;
+.product-detail .add-to-cart-btn:hover:not(:disabled) {
+  background: var(--verde-oscuro);
+  transform: translateY(-1px);
 }
 
-.add-to-cart-btn:disabled {
-  background: #ccc;
+.product-detail .add-to-cart-btn:disabled {
+  background: var(--verde-salvia);
   cursor: not-allowed;
 }
 
-/* Especificaciones */
-.product-specifications h3 {
-  color: #389cd1;
-  margin-bottom: 15px;
-  font-size: 1.3rem;
+/* ===== Especificaciones ===== */
+.product-detail .product-specifications {
+  padding: 22px 24px;
+  background: var(--verde-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
 }
 
-.specs-grid {
+.product-detail .product-specifications h3 {
+  margin: 0 0 10px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.35rem;
+  color: var(--verde-bosque);
+}
+
+.product-detail .specs-grid {
   display: grid;
-  gap: 12px;
 }
 
-.spec-item {
+.product-detail .spec-item {
   display: flex;
   justify-content: space-between;
+  gap: 16px;
   padding: 10px 0;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--borde);
 }
 
-.spec-label {
-  font-weight: 600;
-  color: #333;
+.product-detail .spec-item:last-child {
+  border-bottom: none;
+}
+
+.product-detail .spec-label {
   flex: 1;
+  font-weight: 700;
+  color: var(--verde-bosque);
 }
 
-.spec-value {
-  color: #666;
+.product-detail .spec-value {
   flex: 1;
   text-align: right;
+  color: var(--texto-suave);
 }
 
-/* Responsive */
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .product-detail-content {
+  .product-detail .product-detail-content {
     grid-template-columns: 1fr;
     gap: 25px;
   }
 
-  .product-header {
+  .product-detail .product-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
   }
 
-  .product-pricing {
+  .product-detail .product-pricing {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
   }
 
-  .spec-item {
+  .product-detail .spec-item {
     flex-direction: column;
     gap: 5px;
   }
 
-  .spec-value {
+  .product-detail .spec-value {
     text-align: left;
   }
 }
 
-/* Modo oscuro */
-.main-content.dark .loading-message {
-  color: #aaa;
+/* ===== Modo oscuro ===== */
+.main-content.dark .product-detail .back-link {
+  background: transparent;
+  border-color: #3F5547;
+  color: #CFE0C9;
 }
 
-.main-content.dark .fetch-error {
-  background: #263238;
-  color: #81c784;
-  border-left-color: #81c784;
+.main-content.dark .product-detail .back-link:hover {
+  background: rgba(207, 224, 201, 0.1);
 }
 
-.main-content.dark .product-title {
-  color: #fff;
+.main-content.dark .product-detail .main-image,
+.main-content.dark .product-detail .thumbnail {
+  background: #1C2822;
+  border-color: #34483B;
 }
 
-.main-content.dark .product-description,
-.main-content.dark .product-full-description {
-  color: #ccc;
+.main-content.dark .product-detail .product-title,
+.main-content.dark .product-detail .product-price,
+.main-content.dark .product-detail .product-specifications h3,
+.main-content.dark .product-detail .spec-label {
+  color: #CFE0C9;
 }
 
-.main-content.dark .product-pricing {
-  border-color: #444;
+.main-content.dark .product-detail .product-category {
+  background: #1C2822;
+  color: #CFE0C9;
 }
 
-.main-content.dark .spec-item {
-  border-bottom-color: #444;
+.main-content.dark .product-detail .product-description {
+  color: #DDE6DA;
 }
 
-.main-content.dark .spec-label {
-  color: #fff;
+.main-content.dark .product-detail .product-full-description,
+.main-content.dark .product-detail .spec-value {
+  color: #B9C7B5;
 }
 
-.main-content.dark .spec-value {
-  color: #ccc;
+.main-content.dark .product-detail .product-stock {
+  color: #A9C7A2;
+}
+
+.main-content.dark .product-detail .out-of-stock {
+  color: #F2B8AC;
+}
+
+.main-content.dark .product-detail .product-pricing,
+.main-content.dark .product-detail .spec-item {
+  border-color: #34483B;
+}
+
+.main-content.dark .product-detail .add-to-cart-btn:not(:disabled) {
+  background: #5E7F5A;
+}
+
+.main-content.dark .product-detail .add-to-cart-btn:hover:not(:disabled) {
+  background: #4C6A48;
+}
+
+.main-content.dark .product-detail .product-specifications {
+  background: #24332B;
+  border-color: #34483B;
 }

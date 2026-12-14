@@ -61,7 +61,7 @@ export default function Profile() {
           <div className="company-details">
             <div className="company-name">
               <h3>{user.profile.name}</h3>
-              <span className="company-sector">{user.profile.favouriteGenre}</span>
+              <span className="company-sector">{user.profile.favoriteGenre}</span>
             </div>
             <div className="company-grid">
               <div className="detail-item">
