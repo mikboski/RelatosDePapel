@@ -1,24 +1,32 @@
-/* Estilos para el footer */
+/* ===== Pie de página (fijo abajo) ===== */
 .footer {
-  background: #111216;
-  color: #e0e0e0;
-  text-align: center;
-  padding: 18px 0;
   position: fixed;
-  left: 220px;
+  left: 220px; /* empieza donde acaba el menú lateral */
   bottom: 0;
   width: calc(100% - 220px);
-  font-size: 1rem;
+  box-sizing: border-box;
+  padding: 16px 24px;
+  background: var(--verde-oscuro);
+  color: #E6EEE3;
+  text-align: center;
+  font-size: 0.95rem;
   z-index: 99;
   transition: left 0.3s, width 0.3s, background 0.3s, color 0.3s;
 }
-.footer.dark {
-  background: #111216;
-  color: #fff;
+
+/* Sin los márgenes por defecto del párrafo, el pie es más bajo y tapa menos contenido */
+.footer p {
+  margin: 0;
 }
+
+.footer.dark {
+  background: #111712;
+  color: #DDE6DA;
+}
+
 @media (max-width: 800px) {
   .footer {
     left: 0;
     width: 100%;
   }
-}
+}si

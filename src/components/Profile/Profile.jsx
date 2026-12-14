@@ -48,46 +48,37 @@ export default function Profile() {
     <div className="profile">
       <div className="profile-header">
         <div className="profile-title">
-          <h1>Perfil Empresarial</h1>
+          <h1>Mi perfil</h1>
           <button className="logout-btn" onClick={logout}>
             Cerrar sesión
           </button>
         </div>
       </div>
 
-      {/* Información de la empresa */}
       <section className="company-info">
-        <h2>Información de la Empresa</h2>
+        <h2>Mis datos</h2>
         <div className="company-card">
           <div className="company-details">
             <div className="company-name">
-              <h3>{user.company.name}</h3>
-              <span className="company-sector">{user.company.sector}</span>
+              <h3>{user.profile.name}</h3>
+              <span className="company-sector">{user.profile.favoriteGenre}</span>
             </div>
             <div className="company-grid">
               <div className="detail-item">
                 <label>Email:</label>
-                <span>{user.company.email}</span>
+                <span>{user.profile.email}</span>
               </div>
               <div className="detail-item">
                 <label>Teléfono:</label>
-                <span>{user.company.phone}</span>
+                <span>{user.profile.phone}</span>
               </div>
               <div className="detail-item">
                 <label>Dirección:</label>
-                <span>{user.company.address}</span>
+                <span>{user.profile.address}</span>
               </div>
               <div className="detail-item">
-                <label>CIF:</label>
-                <span>{user.company.cif}</span>
-              </div>
-              <div className="detail-item">
-                <label>Empleados:</label>
-                <span>{user.company.employeeCount}</span>
-              </div>
-              <div className="detail-item">
-                <label>Fundada:</label>
-                <span>{user.company.founded}</span>
+                <label>Socio desde:</label>
+                <span>{user.profile.memberSince}</span>
               </div>
             </div>
           </div>

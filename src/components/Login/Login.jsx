@@ -3,6 +3,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import "./Login.css";
 import { AuthContext } from "../../context/auth/AuthContext";
 import { useLogin } from "../../hooks/useLogin";
+import { GlobalContext } from "../../context/global/GlobalContext";
 
 export default function Login() {
   const [formData, setFormData] = useState({
@@ -11,6 +12,7 @@ export default function Login() {
   });
   const [fieldErrors, setFieldErrors] = useState({});
   const { user } = useContext(AuthContext);
+  const { darkMode } = useContext(GlobalContext);
   const location = useLocation();
   const { login, isLoading, error, clearError } = useLogin();
 
@@ -67,11 +69,11 @@ export default function Login() {
   }
 
   return (
-    <div className="login">
+    <div className={`login${darkMode ? " dark" : ""}`}>
       <div className="login-container">
         <div className="login-header">
           <h1>Iniciar Sesión</h1>
-          <p>Accede a tu cuenta empresarial de Relatos de Papel 17</p>
+          <p>Entra para ver tu perfil y tus pedidos</p>
         </div>
 
         <form className="login-form" onSubmit={handleSubmit}>
@@ -122,13 +124,13 @@ export default function Login() {
           <h3>Credenciales de prueba:</h3>
           <div className="demo-list">
             <div className="demo-item">
-              <strong>TechStore:</strong> techstore / 123456
+              <strong>Usuario 1:</strong> lucia / 1234
             </div>
             <div className="demo-item">
-              <strong>Digital Office:</strong> digitaloffice / password123
+              <strong>Usuario 2:</strong> marcos / 1234
             </div>
             <div className="demo-item">
-              <strong>InnovaCorp:</strong> innovacorp / admin2026
+              <strong>Usuario 3:</strong> ana / 1234
             </div>
           </div>
         </div>

@@ -1,129 +1,165 @@
-/* Estilos para la página de login */
+/* ===== Página de login (estilo Relatos de Papel) ===== */
 .login {
+  position: relative;
+  overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  min-height: 70vh;
-  padding: 20px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin-left: 220px; /* el login está fuera de MainContent: deja también el hueco del menú lateral */
+  padding: 64px 20px 100px; /* abajo, sitio para el pie fijo */
+  background: linear-gradient(var(--fondo), var(--verde-claro));
 }
 
+/* ===== Tarjeta blanca ===== */
 .login-container {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-  padding: 40px;
+  position: relative;
+  box-sizing: border-box;
   width: 100%;
-  max-width: 450px;
+  max-width: 440px;
+  padding: 40px 36px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  box-shadow: var(--sombra);
 }
 
 .login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
   text-align: center;
-  margin-bottom: 30px;
 }
 
 .login-header h1 {
-  color: #389cd1;
-  font-size: 2rem;
-  margin-bottom: 8px;
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--verde-bosque);
 }
 
 .login-header p {
-  color: #666;
-  font-size: 1rem;
   margin: 0;
+  color: var(--texto-suave);
 }
 
 .login-form {
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
+/* Error general (usuario o contraseña incorrectos) */
 .error-banner {
-  background: #ffebee;
-  color: #c62828;
-  padding: 12px;
-  border-radius: 6px;
-  margin-bottom: 20px;
-  border-left: 4px solid #c62828;
-  font-weight: 500;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--error-borde);
+  border-radius: 10px;
+  background: var(--error-fondo);
+  color: var(--error-texto);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.form-group {
-  margin-bottom: 20px;
+/* ===== Campos ===== */
+/* Van dentro de .login para no chocar con el formulario de Contacto, que usa las mismas clases */
+.login .form-group {
+  margin-bottom: 18px;
 }
 
-.form-group label {
+.login .form-group label {
   display: block;
-  margin-bottom: 8px;
-  color: #333;
-  font-weight: 500;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--verde-bosque);
 }
 
-.form-group input {
-  width: 100%;
-  padding: 12px 16px;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+.login .form-group input {
   box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1.5px solid #CBD9C6;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--texto);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.form-group input:focus {
+.login .form-group input::placeholder {
+  color: #7D8C80;
+}
+
+/* Al hacer clic en el campo: borde verde + halo suave */
+.login .form-group input:focus {
   outline: none;
-  border-color: #389cd1;
-  box-shadow: 0 0 0 3px rgba(56, 156, 209, 0.1);
+  border-color: var(--verde-hoja);
+  box-shadow: 0 0 0 4px rgba(94, 127, 90, 0.18);
 }
 
-.form-group input.error {
-  border-color: #d32f2f;
+/* Campo vacío al enviar: borde rojo */
+.login .form-group input.error {
+  border-color: var(--error-texto);
 }
 
-.form-group input:disabled {
-  background: #f5f5f5;
+/* Mientras "carga" el login, los campos se bloquean */
+.login .form-group input:disabled {
+  background: var(--verde-tarjeta);
   cursor: not-allowed;
 }
 
-.error-message {
+.login .error-message {
   display: block;
-  color: #d32f2f;
-  font-size: 0.9rem;
   margin-top: 5px;
+  font-size: 0.85rem;
+  color: var(--error-texto);
 }
 
+/* ===== Botón ===== */
 .login-button {
   width: 100%;
-  background: #389cd1;
-  color: #fff;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 0 28px;
   border: none;
-  padding: 14px;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
+  border-radius: 999px; /* forma de píldora */
+  background: var(--verde-bosque);
+  color: var(--blanco);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s, transform 0.1s;
 }
 
 .login-button:hover:not(:disabled) {
-  background: #2a7ba8;
+  background: var(--verde-oscuro);
   transform: translateY(-1px);
 }
 
 .login-button:disabled {
-  background: #ccc;
+  background: var(--verde-salvia);
   cursor: not-allowed;
   transform: none;
 }
 
+/* ===== Usuarios de prueba ===== */
 .demo-credentials {
-  border-top: 1px solid #e0e0e0;
-  padding-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--borde);
 }
 
 .demo-credentials h3 {
-  color: #666;
-  font-size: 1rem;
-  margin-bottom: 15px;
+  margin: 0 0 12px;
   text-align: center;
+  font-family: var(--fuente-texto);
+  font-size: 0.95rem;
+  color: var(--texto-suave);
 }
 
 .demo-list {
@@ -133,22 +169,21 @@
 }
 
 .demo-item {
-  background: #f8f9fa;
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: 10px;
+  background: var(--verde-tarjeta);
   font-size: 0.9rem;
-  border-left: 3px solid #389cd1;
+  color: var(--texto);
 }
 
 .demo-item strong {
-  color: #389cd1;
+  color: var(--verde-bosque);
 }
 
-/* Responsive */
+/* ===== Responsive ===== */
 @media (max-width: 480px) {
   .login {
-    padding: 10px;
-    min-height: 60vh;
+    padding: 32px 12px 100px;
   }
 
   .login-container {
@@ -160,47 +195,57 @@
   }
 }
 
-/* Modo oscuro */
-.main-content.dark .login-container {
-  background: #2d2d2d;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+/* ===== Modo oscuro ===== */
+/* El login está fuera de MainContent, así que lleva su propia clase "dark" */
+.login.dark {
+  background: linear-gradient(#18191d, #1F2A24);
 }
 
-.main-content.dark .login-header h1 {
-  color: #389cd1;
+.login.dark .login-container {
+  background: #24332B;
+  border-color: #34483B;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
-.main-content.dark .login-header p {
-  color: #ccc;
+.login.dark .login-header h1,
+.login.dark .form-group label,
+.login.dark .demo-item strong {
+  color: #CFE0C9;
 }
 
-.main-content.dark .form-group label {
-  color: #fff;
+.login.dark .login-header p,
+.login.dark .demo-credentials h3 {
+  color: #B9C7B5;
 }
 
-.main-content.dark .form-group input {
-  background: #3a3a3a;
-  border-color: #555;
-  color: #fff;
+.login.dark .form-group input {
+  background: #1C2822;
+  border-color: #3F5547;
+  color: #EEF3EC;
 }
 
-.main-content.dark .form-group input:focus {
-  border-color: #389cd1;
+.login.dark .form-group input::placeholder {
+  color: #8E9E90;
 }
 
-.main-content.dark .form-group input::placeholder {
-  color: #aaa;
+.login.dark .form-group input:disabled {
+  background: #1A241F;
 }
 
-.main-content.dark .demo-credentials {
-  border-top-color: #444;
+/* Botón un poco más claro para que destaque sobre la tarjeta oscura */
+.login.dark .login-button {
+  background: #5E7F5A;
 }
 
-.main-content.dark .demo-credentials h3 {
-  color: #ccc;
+.login.dark .login-button:hover:not(:disabled) {
+  background: #4C6A48;
 }
 
-.main-content.dark .demo-item {
-  background: #3a3a3a;
-  color: #ccc;
+.login.dark .demo-credentials {
+  border-top-color: #3F5547;
+}
+
+.login.dark .demo-item {
+  background: #1C2822;
+  color: #DDE6DA;
 }
