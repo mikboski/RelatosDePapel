@@ -3,6 +3,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import "./Login.css";
 import { AuthContext } from "../../context/auth/AuthContext";
 import { useLogin } from "../../hooks/useLogin";
+import { GlobalContext } from "../../context/global/GlobalContext";
 
 export default function Login() {
   const [formData, setFormData] = useState({
@@ -11,6 +12,7 @@ export default function Login() {
   });
   const [fieldErrors, setFieldErrors] = useState({});
   const { user } = useContext(AuthContext);
+  const { darkMode } = useContext(GlobalContext);
   const location = useLocation();
   const { login, isLoading, error, clearError } = useLogin();
 
@@ -67,7 +69,7 @@ export default function Login() {
   }
 
   return (
-    <div className="login">
+    <div className={`login${darkMode ? " dark" : ""}`}>
       <div className="login-container">
         <div className="login-header">
           <h1>Iniciar Sesión</h1>

@@ -9,30 +9,9 @@
   padding: 64px 20px;
   background: linear-gradient(var(--fondo), var(--verde-claro));
 }
-
-/* Ramitas decorativas a los lados (se usan en el Paso 2) */
-.login-ramita {
-  position: absolute;
-  bottom: 0;
-  pointer-events: none;
-}
-
-.login-ramita--izq {
-  left: 8%;
-  width: 150px;
-  height: 270px;
-}
-
-.login-ramita--der {
-  right: 9%;
-  width: 130px;
-  height: 230px;
-  transform: scaleX(-1); /* la misma ramita, en espejo */
-}
-
 /* ===== Tarjeta blanca ===== */
 .login-container {
-  position: relative; /* por encima de las ramitas */
+  position: relative;
   box-sizing: border-box;
   width: 100%;
   max-width: 440px;
@@ -204,11 +183,6 @@
 }
 
 /* ===== Responsive ===== */
-@media (max-width: 820px) {
-  .login-ramita {
-    display: none; /* en móvil las ramitas taparían la tarjeta */
-  }
-}
 
 @media (max-width: 480px) {
   .login {
@@ -225,42 +199,56 @@
 }
 
 /* ===== Modo oscuro ===== */
-.main-content.dark .login {
-  background: linear-gradient(#1A2620, #22322A);
+/* El login está fuera de MainContent, así que lleva su propia clase "dark" */
+.login.dark {
+  background: linear-gradient(#18191d, #1F2A24);
 }
 
-.main-content.dark .login-container {
+.login.dark .login-container {
   background: #24332B;
   border-color: #34483B;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
-.main-content.dark .login-header h1,
-.main-content.dark .form-group label,
-.main-content.dark .demo-item strong {
+.login.dark .login-header h1,
+.login.dark .form-group label,
+.login.dark .demo-item strong {
   color: #CFE0C9;
 }
 
-.main-content.dark .login-header p,
-.main-content.dark .demo-credentials h3 {
+.login.dark .login-header p,
+.login.dark .demo-credentials h3 {
   color: #B9C7B5;
 }
 
-.main-content.dark .form-group input {
+.login.dark .form-group input {
   background: #1C2822;
   border-color: #3F5547;
   color: #EEF3EC;
 }
 
-.main-content.dark .form-group input::placeholder {
+.login.dark .form-group input::placeholder {
   color: #8E9E90;
 }
 
-.main-content.dark .demo-credentials {
+.login.dark .form-group input:disabled {
+  background: #1A241F;
+}
+
+/* Botón un poco más claro para que destaque sobre la tarjeta oscura */
+.login.dark .login-button {
+  background: #5E7F5A;
+}
+
+.login.dark .login-button:hover:not(:disabled) {
+  background: #4C6A48;
+}
+
+.login.dark .demo-credentials {
   border-top-color: #3F5547;
 }
 
-.main-content.dark .demo-item {
+.login.dark .demo-item {
   background: #1C2822;
   color: #DDE6DA;
 }
