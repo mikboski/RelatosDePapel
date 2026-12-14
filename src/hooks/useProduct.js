@@ -9,7 +9,7 @@ export function useProduct(productId) {
   useEffect(() => {
     if (!productId) {
       setLoading(false);
-      setError("ID de producto no válido");
+      setError("ID de libro no válido");
       return;
     }
 
@@ -22,7 +22,7 @@ export function useProduct(productId) {
         const response = await fetch(`http://localhost:8080/api/v1/supplies/${productId}`);
 
         if (!response.ok) {
-          throw new Error('Error al cargar el producto del servidor');
+          throw new Error('Error al cargar el libro del servidor');
         }
 
         const data = await response.json();
@@ -30,7 +30,7 @@ export function useProduct(productId) {
         setLoading(false);
       } catch (err) {
         console.log("Error en petición HTTP:", err.message);
-        console.log("Cargando datos de respaldo para producto ID:", productId);
+        console.log("Cargando datos de respaldo para el libro con ID:", productId);
 
         // Cargar datos de respaldo con un pequeño delay para simular carga
         setTimeout(() => {
@@ -39,7 +39,7 @@ export function useProduct(productId) {
             setProduct(productData);
             {/*setError("Datos cargados desde caché local");*/}
           } else {
-            setError("Producto no encontrado");
+            setError("Libro no encontrado");
           }
           setLoading(false);
         }, 800);

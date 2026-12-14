@@ -1,9 +1,58 @@
-import React from "react";
+import React, { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import "./ProductDetail.css";
 import { useProduct } from "../../hooks/useProduct";
 import { useCart } from "../../hooks/useCart";
 import Cart from "../Cart/Cart.jsx";
+
+const imageLabels = {
+  "/portada.jpg": "Portada",
+  "/pag1.jpg": "Página interior 1",
+  "/pag2.jpg": "Página interior 2",
+  "/contraportada.jpg": "Contraportada",
+};
+
+function BookGallery({ product }) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const { images, name } = product;
+  const label = (index) => imageLabels[images[index]] ?? `Imagen ${index + 1}`;
+
+  return (
+    <div className="product-images">
+      <div className="main-image">
+        <img
+          src={images[selectedIndex]}
+          alt={`${label(selectedIndex)} de ${name}`}
+          onError={(e) => {
+            e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f0f0f0'/%3E%3Ctext x='200' y='150' text-anchor='middle' fill='%23999' font-family='Arial' font-size='16'%3EImagen del libro%3C/text%3E%3C/svg%3E";
+          }}
+        />
+      </div>
+      {images.length > 1 && (
+        <div className="thumbnail-images" role="group" aria-label="Imágenes del libro">
+          {images.map((image, index) => (
+            <button
+              key={image}
+              type="button"
+              className="thumbnail"
+              aria-label={label(index)}
+              aria-pressed={selectedIndex === index}
+              onClick={() => setSelectedIndex(index)}
+            >
+              <img
+                src={image}
+                alt=""
+                onError={(e) => {
+                  e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='75' viewBox='0 0 100 75'%3E%3Crect width='100' height='75' fill='%23f0f0f0'/%3E%3Ctext x='50' y='40' text-anchor='middle' fill='%23999' font-family='Arial' font-size='10'%3EImg%3C/text%3E%3C/svg%3E";
+                }}
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function ProductDetail() {
   const { productId } = useParams();
@@ -20,7 +69,7 @@ export default function ProductDetail() {
     return (
       <div className="product-detail">
         <div className="loading-container">
-          <p className="loading-message">Cargando producto...</p>
+          <p className="loading-message">Cargando libro...</p>
         </div>
       </div>
     );
@@ -30,9 +79,9 @@ export default function ProductDetail() {
     return (
       <div className="product-detail">
         <div className="error-container">
-          <h2>Producto no encontrado</h2>
-          <p>No se pudo encontrar el producto solicitado.</p>
-          <Link to="/products" className="back-link">← Volver a productos</Link>
+          <h2>Libro no encontrado</h2>
+          <p>No se pudo encontrar el libro solicitado.</p>
+          <Link to="/products" className="back-link">← Volver al catálogo</Link>
         </div>
       </div>
     );
@@ -41,39 +90,14 @@ export default function ProductDetail() {
   return (
     <div className="product-detail">
       <div className="breadcrumb">
-        <Link to="/products" className="back-link">← Volver a productos</Link>
+        <Link to="/products" className="back-link">← Volver al catálogo</Link>
       </div>
 
       {error && <p className="fetch-error">{error}</p>}
 
       {product && (
         <div className="product-detail-content">
-          <div className="product-images">
-            <div className="main-image">
-              <img
-                src={product.images[0]}
-                alt={product.name}
-                onError={(e) => {
-                  e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f0f0f0'/%3E%3Ctext x='200' y='150' text-anchor='middle' fill='%23999' font-family='Arial' font-size='16'%3EImagen del producto%3C/text%3E%3C/svg%3E";
-                }}
-              />
-            </div>
-            {product.images.length > 1 && (
-              <div className="thumbnail-images">
-                {product.images.map((image, index) => (
-                  <img
-                    key={index}
-                    src={image}
-                    alt={`${product.name} - Vista ${index + 1}`}
-                    className="thumbnail"
-                    onError={(e) => {
-                      e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='75' viewBox='0 0 100 75'%3E%3Crect width='100' height='75' fill='%23f0f0f0'/%3E%3Ctext x='50' y='40' text-anchor='middle' fill='%23999' font-family='Arial' font-size='10'%3EImg%3C/text%3E%3C/svg%3E";
-                    }}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+          <BookGallery key={product.id} product={product} />
 
           <div className="product-info">
             <div className="product-header">
@@ -106,7 +130,7 @@ export default function ProductDetail() {
             </div>
 
             <div className="product-specifications">
-              <h3>Especificaciones técnicas</h3>
+              <h3>Ficha técnica</h3>
               <div className="specs-grid">
                 {product.specifications.map((spec, index) => (
                   <div key={index} className="spec-item">
