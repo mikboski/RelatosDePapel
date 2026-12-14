@@ -1,6 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./components/App.jsx";
+import "./theme.css";
+import "./components/MainContent/MainContent.css";
 import "./components/MainContent/MainContent.css";
 import "./components/Footer/Footer.css";
 import "./components/Menu/Menu.css";

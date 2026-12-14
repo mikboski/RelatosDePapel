@@ -122,13 +122,13 @@ export default function Login() {
           <h3>Credenciales de prueba:</h3>
           <div className="demo-list">
             <div className="demo-item">
-              <strong>TechStore:</strong> techstore / 123456
+              <strong>Usuario 1:</strong> lucia / 1234
             </div>
             <div className="demo-item">
-              <strong>Digital Office:</strong> digitaloffice / password123
+              <strong>Usuario 2:</strong> marcos / 1234
             </div>
             <div className="demo-item">
-              <strong>InnovaCorp:</strong> innovacorp / admin2026
+              <strong>Usuario 3:</strong> ana / 1234
             </div>
           </div>
         </div>

@@ -1,0 +1,74 @@
+/* ===== Tema visual de Relatos de Papel (lo puede usar todo el grupo) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --verde-bosque: #2F4A35;
+  --verde-oscuro: #1E3324;
+  --verde-hoja: #5E7F5A;
+  --verde-salvia: #8BA888;
+  --verde-claro: #EEF3EC;
+  --verde-tarjeta: #F6F9F4;
+  --borde: #DCE6D8;
+  --fondo: #FBFAF5;
+  --blanco: #FFFFFF;
+  --texto: #2B3A2E;
+  --texto-suave: #4A5A4D;
+
+  --error-fondo: #FBEDEA;
+  --error-borde: #E9C3BB;
+  --error-texto: #9A3324;
+
+  --fuente-titulos: 'Fraunces', Georgia, serif;
+  --fuente-texto: 'Nunito Sans', system-ui, sans-serif;
+
+  --radio: 12px;
+  --radio-grande: 20px;
+  --sombra: 0 18px 40px rgba(47, 74, 53, 0.10);
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+}
+
+/* ===== Botones reutilizables ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background: var(--verde-bosque);
+  color: var(--blanco);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--verde-oscuro);
+}
+
+.btn-primary:disabled {
+  background: var(--verde-salvia);
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: var(--blanco);
+  border-color: var(--verde-bosque);
+  color: var(--verde-bosque);
+}
+
+.btn-outline:hover {
+  background: var(--verde-claro);
+}
