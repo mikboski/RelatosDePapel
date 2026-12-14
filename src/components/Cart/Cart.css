@@ -1,0 +1,249 @@
+/* ===== Carrito desplegable (usa las variables de theme.css) ===== */
+
+/* ---------- Botón flotante ---------- */
+/* Va por encima del pie de página, que es fijo */
+.cart-toggle {
+  position: fixed;
+  right: 28px;
+  bottom: 84px;
+  z-index: 150;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: var(--verde-bosque);
+  color: var(--blanco);
+  font-size: 1.6rem;
+  cursor: pointer;
+  box-shadow: var(--sombra), 0 6px 16px rgba(47, 74, 53, 0.35);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.cart-toggle:hover {
+  background: var(--verde-oscuro);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Contador de libros: «salta» cada vez que cambia (key={totalItems}) */
+.cart-toggle-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border: 2px solid var(--fondo);
+  border-radius: 12px;
+  background: var(--error-texto);
+  color: var(--blanco);
+  font-family: var(--fuente-texto);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 20px;
+  animation: cart-badge-pop 0.3s ease;
+}
+
+@keyframes cart-badge-pop {
+  0% { transform: scale(0.4); }
+  70% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Fondo oscurecido ---------- */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(30, 51, 36, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.cart-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- Panel lateral ---------- */
+/* Fuera de la pantalla por defecto; entra deslizándose al abrirse */
+.cart {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  box-shadow: -12px 0 40px rgba(30, 51, 36, 0.25);
+  transform: translateX(105%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cart.open {
+  transform: translateX(0);
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  background: var(--verde-bosque);
+  color: var(--blanco);
+}
+
+.cart-header h2 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.cart-count {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.cart-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--blanco);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.cart-close:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: rotate(90deg);
+}
+
+/* ---------- Carrito vacío ---------- */
+.cart-empty {
+  margin: auto 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.cart-empty-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  font-size: 2.2rem;
+}
+
+.cart-empty h3 {
+  margin: 0 0 6px;
+  font-family: var(--fuente-titulos);
+  color: var(--texto);
+}
+
+.cart-empty p {
+  margin: 0;
+}
+
+/* ---------- Lista y pie ---------- */
+.cart-list {
+  flex: 1;
+  margin: 0;
+  padding: 8px 24px;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.cart-footer {
+  padding: 18px 24px 24px;
+  border-top: 1px solid var(--borde);
+  background: var(--verde-tarjeta);
+}
+
+.cart-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.cart-total strong {
+  font-family: var(--fuente-titulos);
+  font-size: 1.6rem;
+  color: var(--verde-bosque);
+}
+
+/* El botón principal usa .btn .btn-primary de theme.css; aquí solo el ancho */
+.cart-checkout-btn {
+  width: 100%;
+}
+
+.cart-clear-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  color: var(--error-texto);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cart-clear-btn:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Modo oscuro (mismo patrón que el resto del proyecto) ---------- */
+.main-content.dark .cart {
+  background: #18191d;
+  color: #EEF3EC;
+}
+
+.main-content.dark .cart-empty,
+.main-content.dark .cart-empty h3 {
+  color: #DDE6DA;
+}
+
+.main-content.dark .cart-empty-icon {
+  background: #24302A;
+}
+
+.main-content.dark .cart-footer {
+  background: #111712;
+  border-top-color: #2E3B32;
+}
+
+.main-content.dark .cart-total strong {
+  color: var(--verde-salvia);
+}
+
+.main-content.dark .cart-toggle-badge {
+  border-color: #18191d;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 800px) {
+  .cart-toggle {
+    right: 16px;
+    bottom: 76px;
+    width: 54px;
+    height: 54px;
+  }
+}

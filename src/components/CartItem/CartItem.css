@@ -1,0 +1,119 @@
+/* ===== Línea del carrito ===== */
+.cart-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--borde);
+  animation: cart-item-in 0.25s ease;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+@keyframes cart-item-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.cart-item-image {
+  width: 56px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--verde-claro);
+  box-shadow: 0 4px 10px rgba(47, 74, 53, 0.18);
+}
+
+.cart-item-info p {
+  margin: 0;
+}
+
+.cart-item-title {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cart-item-author,
+.cart-item-price {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.cart-item-price {
+  margin-top: 2px !important;
+}
+
+.cart-item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.cart-item-actions strong {
+  color: var(--verde-bosque);
+}
+
+.cart-item-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cart-item-minus {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--borde);
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--texto);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.cart-item-minus:hover {
+  border-color: var(--verde-hoja);
+}
+
+.cart-item-remove {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--error-texto);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cart-item-remove:hover {
+  background: var(--error-fondo);
+}
+
+/* Modo oscuro */
+.main-content.dark .cart-item {
+  border-bottom-color: #2E3B32;
+}
+
+.main-content.dark .cart-item-author,
+.main-content.dark .cart-item-price {
+  color: #B9C7B5;
+}
+
+.main-content.dark .cart-item-actions strong {
+  color: var(--verde-salvia);
+}
+
+.main-content.dark .cart-item-minus {
+  background: #24302A;
+  border-color: #2E3B32;
+  color: #EEF3EC;
+}

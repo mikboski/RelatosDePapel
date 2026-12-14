@@ -3,6 +3,7 @@ import "./Products.css";
 import {GlobalContext} from "../../context/global/GlobalContext";
 import { useProducts } from "../../hooks/useProducts";
 import { Link } from "react-router-dom";
+import Cart from "../Cart/Cart.jsx";
 
 export default function Products() {
     const [email, setEmail] = useState("");
@@ -289,6 +290,9 @@ export default function Products() {
             </form>
 
             </section>
+
+            {/* Carrito desplegable: visible en el catálogo */}
+            <Cart />
 
         </div>
     );

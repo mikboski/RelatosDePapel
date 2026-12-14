@@ -2,10 +2,19 @@ import React from "react";
 import { useParams, Link } from "react-router-dom";
 import "./ProductDetail.css";
 import { useProduct } from "../../hooks/useProduct";
+import { useCart } from "../../hooks/useCart";
+import Cart from "../Cart/Cart.jsx";
 
 export default function ProductDetail() {
   const { productId } = useParams();
   const { product, loading, error } = useProduct(productId);
+  const { addToCart, openCart } = useCart();
+
+  // Único sitio desde el que se puede añadir un libro al carrito
+  const handleAddToCart = () => {
+    addToCart(product);
+    openCart();
+  };
 
   if (loading) {
     return (
@@ -89,6 +98,7 @@ export default function ProductDetail() {
             <div className="product-actions">
               <button
                 className="add-to-cart-btn"
+                onClick={handleAddToCart}
                 disabled={product.stock === 0}
               >
                 {product.stock > 0 ? "Añadir al carrito" : "Sin stock"}
@@ -109,6 +119,9 @@ export default function ProductDetail() {
           </div>
         </div>
       )}
+
+      {/* Carrito desplegable: visible en la vista de libro */}
+      <Cart />
     </div>
   );
 }
