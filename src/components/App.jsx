@@ -13,11 +13,13 @@ import Login from "./Login/Login.jsx";
 import Profile from "./Profile/Profile.jsx";
 import PrivateRoute from "./PrivateRoute/PrivateRoute.jsx";
 import {AuthProvider} from "../context/auth/AuthProvider.jsx";
+import {CartProvider} from "../context/cart/CartProvider.jsx";
 
 export default function App() {
     return (
         <GlobalProvider>
             <AuthProvider>
+                <CartProvider>
                 <BrowserRouter>
                     <div className="app-layout">
                         <Menu/>
@@ -39,6 +41,7 @@ export default function App() {
                         <Footer/>
                     </div>
                 </BrowserRouter>
+                </CartProvider>
             </AuthProvider>
         </GlobalProvider>
     );
