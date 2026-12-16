@@ -94,7 +94,7 @@ export default function Profile() {
           </div>
         ) : (
           <div className="orders-grid">
-            {user.recentOrders.map(order => (
+            {user.recentOrders.slice(0, 5).map(order => (
               <div key={order.id} className="order-card">
                 <div className="order-header">
                   <div className="order-info">
