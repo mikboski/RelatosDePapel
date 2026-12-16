@@ -14,6 +14,7 @@ import Profile from "./Profile/Profile.jsx";
 import PrivateRoute from "./PrivateRoute/PrivateRoute.jsx";
 import {AuthProvider} from "../context/auth/AuthProvider.jsx";
 import {CartProvider} from "../context/cart/CartProvider.jsx";
+import Chechkout from "./Checkout/Checkout.jsx";
 
 export default function App() {
     return (
@@ -34,6 +35,11 @@ export default function App() {
                                 <Route path="profile" element={
                                     <PrivateRoute>
                                         <Profile/>
+                                    </PrivateRoute>
+                                }/>
+                                <Route path="checkout" element={
+                                    <PrivateRoute>
+                                        <Chechkout/>
                                     </PrivateRoute>
                                 }/>
                             </Route>
