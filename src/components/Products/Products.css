@@ -34,6 +34,7 @@
 
 /* ===== Tarjeta de cada libro ===== */
 .products .product-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 18px;
@@ -140,6 +141,21 @@
   text-align: center;
   text-decoration: none;
   transition: background-color 0.2s;
+}
+
+/* Extiende el enlace de detalles a toda la tarjeta */
+.products .view-detail-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+/* Destaca la tarjeta al navegar mediante teclado */
+.products .product-card:has(.view-detail-btn:focus-visible) {
+  outline: 3px solid var(--verde-salvia);
+  outline-offset: 4px;
 }
 
 .products .view-detail-btn:hover {

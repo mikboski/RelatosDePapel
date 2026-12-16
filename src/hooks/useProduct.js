@@ -15,6 +15,7 @@ export function useProduct(productId) {
 
     const fetchProduct = async () => {
       setLoading(true);
+      setProduct(null);
       setError("");
 
       try {
@@ -39,6 +40,7 @@ export function useProduct(productId) {
             setProduct(productData);
             {/*setError("Datos cargados desde caché local");*/}
           } else {
+            setProduct(null);
             setError("Libro no encontrado");
           }
           setLoading(false);
