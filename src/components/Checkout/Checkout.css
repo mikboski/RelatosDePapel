@@ -1,0 +1,13 @@
+.checkout { max-width: 800px; margin: 0 auto; padding: 20px; }
+.checkout h1 { font-family: var(--fuente-titulos); color: var(--verde-bosque); }
+.checkout-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.checkout-item {
+  display: flex; align-items: center; gap: 14px; padding: 12px;
+  background: var(--verde-tarjeta); border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+.checkout-item img { width: 56px; height: 76px; object-fit: cover; border-radius: 6px; }
+.checkout-item-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.checkout-item-total { font-weight: 700; color: var(--verde-bosque); }
+.checkout-summary { display: flex; justify-content: space-between; margin: 20px 0; font-size: 1.2rem; }
+.checkout-actions { display: flex; justify-content: space-between; align-items: center; }
