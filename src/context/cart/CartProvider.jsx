@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { CartContext } from "./CartContext";
+import { mockProductDetails } from "../../utils/mockProductDetails";
 
 // Clave con la que guardamos el carrito en el navegador
 const STORAGE_KEY = "relatos-de-papel-cart";
@@ -8,7 +9,15 @@ const STORAGE_KEY = "relatos-de-papel-cart";
 const loadCart = () => {
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? JSON.parse(saved) : [];
+        if (!saved) return [];
+
+        // Los carritos guardados antes del límite pueden superar las existencias.
+        return JSON.parse(saved)
+            .map((item) => {
+                const stock = mockProductDetails[item.id]?.stock ?? item.quantity;
+                return { ...item, quantity: Math.min(item.quantity, stock) };
+            })
+            .filter((item) => item.quantity > 0);
     } catch {
         return [];
     }
@@ -41,10 +50,18 @@ export const CartProvider = ({ children }) => {
         }
     }, [items]);
 
-    // Añadir: si el libro ya está, se suma una unidad; si no, se añade
+    // El stock original se conserva. Solo descontamos las unidades del mismo libro.
+    const getAvailableStock = (book) => {
+        const item = items.find((item) => item.id === book.id);
+        return Math.max(0, book.stock - (item?.quantity ?? 0));
+    };
+
+    // Comprobar el estado más reciente también si se encadenan varios clics.
     const addToCart = (book) => {
         setItems((current) => {
             const existing = current.find((item) => item.id === book.id);
+            if ((existing?.quantity ?? 0) >= book.stock) return current;
+
             if (existing) {
                 return current.map((item) =>
                     item.id === book.id
@@ -97,6 +114,7 @@ export const CartProvider = ({ children }) => {
                 items,
                 totalItems,
                 totalPrice,
+                getAvailableStock,
                 addToCart,
                 decreaseQuantity,
                 removeFromCart,

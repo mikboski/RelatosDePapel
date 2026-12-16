@@ -1,6 +1,6 @@
-import React, {useContext, useState} from "react";
+import React, {useState} from "react";
 import "./Products.css";
-import {GlobalContext} from "../../context/global/GlobalContext";
+import { useCart } from "../../hooks/useCart";
 import { useProducts } from "../../hooks/useProducts";
 import { Link } from "react-router-dom";
 import Cart from "../Cart/Cart.jsx";
@@ -8,7 +8,7 @@ import Cart from "../Cart/Cart.jsx";
 export default function Products() {
     const [email, setEmail] = useState("");
     const [error, setError] = useState("");
-    const { darkMode } = useContext(GlobalContext);
+    const { getAvailableStock } = useCart();
 
     // Custom hook que maneja toda la lógica de productos
     const { products, loading, error: fetchError } = useProducts();
@@ -173,7 +173,7 @@ export default function Products() {
                         </span>
 
                         <span className="product-stock">
-                            Stock: {product.stock}
+                            Stock: {getAvailableStock(product)}
                         </span>
                         </div>
 

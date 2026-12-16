@@ -54,10 +54,17 @@ function BookGallery({ product }) {
   );
 }
 
+function stockMessage(availableStock) {
+  if (availableStock === 0) return "Todas las unidades en el carrito";
+  if (availableStock === 1) return "1 unidad disponible";
+  return `${availableStock} unidades disponibles`;
+}
+
 export default function ProductDetail() {
   const { productId } = useParams();
   const { product, loading, error } = useProduct(productId);
-  const { addToCart, openCart } = useCart();
+  const { addToCart, openCart, getAvailableStock } = useCart();
+  const availableStock = product ? getAvailableStock(product) : 0;
 
   // Único sitio desde el que se puede añadir un libro al carrito
   const handleAddToCart = () => {
@@ -110,9 +117,9 @@ export default function ProductDetail() {
 
             <div className="product-pricing">
               <span className="product-price">€{product.price}</span>
-              <span className="product-stock">
+              <span className="product-stock" aria-live="polite">
                 {product.stock > 0 ? (
-                  `${product.stock} unidades disponibles`
+                  stockMessage(availableStock)
                 ) : (
                   <span className="out-of-stock">Sin stock</span>
                 )}
@@ -123,9 +130,9 @@ export default function ProductDetail() {
               <button
                 className="add-to-cart-btn"
                 onClick={handleAddToCart}
-                disabled={product.stock === 0}
+                disabled={availableStock === 0}
               >
-                {product.stock > 0 ? "Añadir al carrito" : "Sin stock"}
+                {product.stock === 0 ? "Sin stock" : "Añadir al carrito"}
               </button>
             </div>
 
